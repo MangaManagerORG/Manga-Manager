@@ -49,7 +49,7 @@ class ExceptionFrame(Frame):
 
         tkinter.Button(self,text="Clear logs",command=self.clear_treeview).pack(side="left", fill="y")
 
-        self.selected_logging_level.trace("w", self.update_handler_level)
+        self.selected_logging_level.trace_add("write", self.update_handler_level)
         handler = self.handler = ExceptionHandler(self.tree)
         handler.setFormatter(logging.Formatter('%(asctime)s - %(levelname)s - %(message)s'))
         handler.setLevel(logging.WARNING)
