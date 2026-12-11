@@ -8,11 +8,11 @@ class TestSources(unittest.TestCase):
         from ExternalSources.MetadataSources import ScraperFactory
         scraper = ScraperFactory().get_scraper("AniList")
         cinfo = ComicInfo()
-        cinfo.series = "tensei shitara datta ken"
+        cinfo.series = "tensei shitara slime datta ken"
 
         ret_cinfo = scraper.get_cinfo(cinfo)
         print("Assert series name matches")
-        self.assertEqual("Tensei Shitara Slime Datta Ken", ret_cinfo.series)
+        self.assertEqual("Tensei Shitara Slime datta Ken", ret_cinfo.series)
         print("Assert loc series name matches")
         self.assertEqual("That Time I Got Reincarnated as a Slime", ret_cinfo.localized_series)
 

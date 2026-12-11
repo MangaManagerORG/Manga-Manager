@@ -1,9 +1,9 @@
 import os
 from os.path import abspath
 
-from pkg_resources import resource_filename
+from pathlib import Path
 
-res_path = abspath(resource_filename(__name__, '../../res/'))
+res_path = abspath(Path(__file__).resolve().parent.parent.parent / "res")
 
 
 class ResourceLoader:

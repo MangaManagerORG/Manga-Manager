@@ -7,7 +7,6 @@ import requests  # Needed for sources to work
 
 requests.s3423 = ""  # Random patch so import does not get cleaned up
 
-from pkg_resources import resource_filename
 
 logger = logging.getLogger()
 MM_PATH = Path(Path.home(), "MangaManager")
@@ -15,7 +14,7 @@ MM_PATH.mkdir(exist_ok=True, parents=True)
 DEV_BUILD = f'{environ.get("$$_ENV_DEVELOPMENT_MM_$$")}'
 DEV_BUILD = DEV_BUILD.lower() == "true"
 
-sub_mm_path = abspath(resource_filename(__name__, '../'))
+sub_mm_path = abspath(Path(__file__).resolve().parent.parent)
 logger.error(f"sub_mm_path:{sub_mm_path}")
 EXTENSIONS_DIR = Path(sub_mm_path, "Extensions")
 EXTENSIONS_DIR.mkdir(exist_ok=True)

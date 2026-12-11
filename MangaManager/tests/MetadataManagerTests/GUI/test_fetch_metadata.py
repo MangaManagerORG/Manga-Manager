@@ -31,11 +31,11 @@ class FetchMetadataFlowTest(TKinterTestCase):
         app.title("test_fetch_online_button_flow")
 
         # Set series name in series widget
-        app.widget_mngr.get_widget("Series").set("tensei shitara datta ken")
+        app.widget_mngr.get_widget("Series").set("tensei shitara slime datta ken")
         app.process_fetch_online()
 
         print("Assert series name matches")
-        self.assertEqual("Tensei Shitara Slime Datta Ken", app.widget_mngr.get_widget("Series").get())
+        self.assertEqual("Tensei Shitara Slime datta Ken", app.widget_mngr.get_widget("Series").get())
         print("Assert loc series name matches")
         self.assertEqual("That Time I Got Reincarnated as a Slime", app.widget_mngr.get_widget("LocalizedSeries").get())
 

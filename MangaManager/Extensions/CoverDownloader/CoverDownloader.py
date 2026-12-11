@@ -54,7 +54,7 @@ class CoverDownloader(IExtensionApp):
 
     def serve_gui(self):
         self.url_var = StringVar(name="mdex_cover_url")
-        self.url_var.trace("w",self.get_series_data)
+        self.url_var.trace_add("write", self.get_series_data)
 
         self.dest_path_var = StringVar(name="dest_path",value=str(Path((self.output_folder or Path(Path.home(),"Pictures","Manga Covers")),
                                                      '<Manga Name Folder>')))

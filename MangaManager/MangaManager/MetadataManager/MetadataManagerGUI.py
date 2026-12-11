@@ -503,11 +503,20 @@ class GUIApp(Tk, MetadataManagerLib):
                     "All series MUST match and may not contain blanks - All files' series names are not the same.")
                 return
 
-        cinfo = self.fetch_online(self._serialize_gui_to_cinfo())
+        current_cinfo = self._serialize_gui_to_cinfo()
+        cinfo = self.fetch_online(current_cinfo)
         if cinfo is None:
             return
 
-        self._serialize_cinfolist_to_gui([LoadedComicInfo(None, cinfo, load_default_metadata=False)])
+        # Overlay fetched values on what is already in the form, so fields the source
+        # does not return keep their current values instead of being blanked.
+        for cinfo_tag in self.widget_mngr.get_tags():
+            fetched_value = cinfo.get_by_tag_name(cinfo_tag)
+            if fetched_value in (None, "") or str(fetched_value) == self.widget_mngr.get_widget(cinfo_tag).default:
+                continue
+            current_cinfo.set_by_tag_name(cinfo_tag, fetched_value)
+
+        self._serialize_cinfolist_to_gui([LoadedComicInfo(None, current_cinfo, load_default_metadata=False)])
 
     def clean_selected(self):
 
