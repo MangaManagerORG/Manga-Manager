@@ -177,7 +177,7 @@ class LoadedComicInfo(LoadedFileMetadata, LoadedFileCoverData, ILoadedComicInfo)
                                extra=self._logging_extra)
         # Validate temp file, then atomically replace original
         try:
-            with ArchiveFile(tmpname, 'r') as zout_check:
+            with zipfile.ZipFile(tmpname, 'r') as zout_check:
                 assert initial_file_count == len(zout_check.namelist())
             os.replace(tmpname, self.file_path)
             logger.debug(f"[{'Processing':13s}] Successfully replaced old file with processed tempfile",
