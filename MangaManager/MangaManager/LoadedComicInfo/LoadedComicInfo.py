@@ -175,20 +175,18 @@ class LoadedComicInfo(LoadedFileMetadata, LoadedFileCoverData, ILoadedComicInfo)
 
         logger.debug(f"[{'Processing':13s}] Data from old file copied to new file",
                                extra=self._logging_extra)
-        # Delete old file and rename new file to old name
+        # Validate temp file, then atomically replace original
         try:
-            with ArchiveFile(self.file_path, 'r') as zin:
-                assert initial_file_count == len(zin.namelist())
-            os.remove(self.file_path)
-            os.rename(tmpname, self.file_path)
-            logger.debug(f"[{'Processing':13s}] Successfully deleted old file and named tempfile as the old file",
+            with ArchiveFile(tmpname, 'r') as zout_check:
+                assert initial_file_count == len(zout_check.namelist())
+            os.replace(tmpname, self.file_path)
+            logger.debug(f"[{'Processing':13s}] Successfully replaced old file with processed tempfile",
                                extra=self._logging_extra)
-        # If we fail to delete original file we delete temp file effecively aborting the metadata update
+        # If we fail to replace original file we delete temp file, aborting the update
         except PermissionError:
             logger.exception(f"[{'Processing':13s}] Permission error. Aborting and clearing temp files",
                                extra=self._logging_extra)
-            os.remove(
-                tmpname)  # Could be moved to a 'finally'? Don't want to risk it not clearing temp files properly
+            os.remove(tmpname)
             raise
         except FileNotFoundError:
             try:
