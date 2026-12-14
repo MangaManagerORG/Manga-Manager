@@ -138,6 +138,7 @@ class LoadedComicInfo(LoadedFileMetadata, LoadedFileCoverData, ILoadedComicInfo)
                 logger.debug(f"[{_LOG_TAG_WRITE_META:13s}] New ComicInfo.xml appended to the file",
                                extra=self._logging_extra)
             self.has_metadata = True
+            return  # Nothing else to do: metadata-only add on a file with no existing ComicInfo.xml
 
         # Creates a tempfile in the directory the original file is at
         tmpfd, tmpname = tempfile.mkstemp(dir=os.path.dirname(self.file_path))
